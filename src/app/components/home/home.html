@@ -1,0 +1,18 @@
+<mat-sidenav-container>
+  <mat-sidenav
+    class="custom-animation"
+    [style.width.px]="width()"
+    opened
+    mode="side"
+  >
+    <app-custom-sidenav [collapsed]="collapsed()" />
+  </mat-sidenav>
+
+  <mat-sidenav-content [style.margin-left.px]="width()">
+    <app-header (onToggle)="collapsed.set(!collapsed())" />
+
+    <div class="content-padding">
+      <router-outlet />
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

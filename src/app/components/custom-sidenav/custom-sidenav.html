@@ -1,0 +1,27 @@
+<h2
+  class="sidenav-title"
+  [class.centered]="collapsed()"
+>
+  {{ collapsed() ? 'IS' : 'IStore' }}
+</h2>
+
+<ul class="sidenav-list">
+  @for (item of items(); track item.label) {
+    <li>
+      <a
+        class="sidenav-link"
+        [class.centered]="collapsed()"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+      >
+        <mat-icon class="sidenav-icon">
+          {{ item.icon }}
+        </mat-icon>
+
+        @if (!collapsed()) {
+          <span>{{ item.label }}</span>
+        }
+      </a>
+    </li>
+  }
+</ul>

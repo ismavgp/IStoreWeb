@@ -1,0 +1,103 @@
+<div class="container mt-5">
+
+  <div class="row">
+    <div class="col-md-7">
+      <mat-card class="p-4 shadow">
+        <mat-card-header>
+          <mat-card-title>Registrar Nueva Categoría</mat-card-title>
+          <mat-card-subtitle>Gestiona el catálogo de productos</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="mt-4">
+          <form (ngSubmit)="guardarCategoria()" #categoriaForm="ngForm">
+            
+            <mat-form-field appearance="outline" class="w-100 mb-3">
+              <mat-label>Nombre de Categoría</mat-label>
+              <input matInput name="nombre" [(ngModel)]="nuevaCategoria.nombre" placeholder="Ej: BEBIDAS" required>
+              <mat-icon matSuffix>category</mat-icon>
+            </mat-form-field>
+
+            <div class="upload-box mb-4 p-3 border rounded text-center">
+              <p class="fw-bold">Imagen de Categoría</p>
+              
+              <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" hidden>
+              
+              <div class="d-flex align-items-center justify-content-center gap-3">
+                <button type="button" mat-raised-button color="accent" (click)="fileInput.click()" [disabled]="cargando">
+                  <mat-icon>image</mat-icon> {{ archivoSeleccionado ? 'Cambiar Foto' : 'Seleccionar Foto' }}
+                </button>
+
+                <button type="button" mat-flat-button color="primary" 
+                        (click)="subirImagen()" 
+                        *ngIf="archivoSeleccionado && !resultadoImagen"
+                        [disabled]="cargando">
+                  <mat-icon>cloud_upload</mat-icon> Subir ahora
+                </button>
+              </div>
+
+              <div *ngIf="archivoSeleccionado" class="mt-2 small text-muted">
+                Archivo: {{ archivoSeleccionado.name }}
+              </div>
+
+              <mat-progress-bar mode="indeterminate" *ngIf="cargando" class="mt-3"></mat-progress-bar>
+
+              <div *ngIf="resultadoImagen" class="mt-2 text-success d-flex align-items-center justify-content-center">
+                <mat-icon>check_circle</mat-icon> <span>Imagen cargada con éxito</span>
+              </div>
+            </div>
+
+            <mat-form-field appearance="outline" class="w-100 mb-3">
+              <mat-label>Estado</mat-label>
+              <mat-select name="estado" [(ngModel)]="nuevaCategoria.estado" required>
+                <mat-option value="A">Activo</mat-option>
+                <mat-option value="I">Inactivo</mat-option>
+              </mat-select>
+              <mat-icon matSuffix>settings</mat-icon>
+            </mat-form-field>
+
+            <div class="d-flex gap-2">
+              <button mat-raised-button color="primary" type="submit" [disabled]="!categoriaForm.valid || cargando">
+                <mat-icon>save</mat-icon> Guardar Categoría
+              </button>
+              <button mat-stroked-button color="basic" type="button" (click)="limpiarFormulario()">
+                Limpiar
+              </button>
+            </div>
+
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="col-md-5">
+      <mat-card class="shadow">
+        <mat-card-header>
+          <mat-card-title>Categorías Registradas</mat-card-title>
+        </mat-card-header>
+
+        <mat-list class="mt-3">
+          <mat-list-item *ngFor="let categoria of categorias" class="border-bottom h-auto py-3">
+            <mat-icon matListItemIcon color="primary">folder</mat-icon>
+            <div matListItemTitle class="fw-bold">{{ categoria.nombre }}</div>
+            <div matListItemLine>
+              <mat-chip-listbox>
+                <mat-chip [color]="categoria.estado === 'A' ? 'primary' : 'warn'" selected>
+                  {{ categoria.estado === 'A' ? 'Activo' : 'Inactivo' }}
+                </mat-chip>
+              </mat-chip-listbox>
+            </div>
+            
+            <div matListItemMeta>
+              <button mat-icon-button color="primary" (click)="editarCategoria(categoria)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="eliminarCategoria(categoria.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </mat-list-item>
+        </mat-list>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+/* mat-sidenav-container */
+.mat-sidenav-container {
+  height: 100vh !important;
+}
+
+/* mat-sidenav */
+.mat-sidenav {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  border-radius: 0 !important;
+  border-right: 1px solid #e5e7eb !important;
+}
+
+/* padding del contenedor principal */
+.content-padding {
+  padding: 0.3rem;
+  background-color: azure;
+
+}
+
+.mat-sidenav {
+  overflow-x: hidden;
+}
